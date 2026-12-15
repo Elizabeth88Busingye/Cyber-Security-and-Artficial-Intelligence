@@ -10,6 +10,9 @@ where they meet: **AI for security** and **security of AI**.
   each labelled with its license
 - ⚖️ Clear [copyright policy](SOURCES_POLICY.md) and [ethics rules](ETHICS.md)
 
+🌐 **Read it as a website:** https://elizabeth88busingye.github.io/Cyber-Security-and-Artficial-Intelligence/
+(search, dark mode and easy navigation; rebuilt automatically from these Markdown files).
+
 ---
 
 ## Learning roadmap
@@ -93,6 +96,17 @@ Curated, license-labelled links in [`resources/`](resources/README.md):
 [papers & journals](resources/papers-and-journals.md) ·
 [practice platforms, tools & datasets](resources/practice-tools-and-datasets.md) ·
 [glossary](resources/glossary.md)
+
+## Building the website locally
+The website is generated from the same Markdown files with
+[MkDocs](https://www.mkdocs.org/) (BSD-2-Clause) and the
+[Material theme](https://squidfunk.github.io/mkdocs-material/) (MIT).
+```bash
+pip install -r requirements-docs.txt
+python site_tools/prepare_docs.py
+mkdocs serve          # open http://127.0.0.1:8000
+```
+Every push to `main` republishes the site to GitHub Pages automatically.
 
 ## Licensing at a glance
 | What | License |
