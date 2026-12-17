@@ -9,14 +9,15 @@ copyright: Written content CC BY 4.0 · Code MIT · External resources are linke
 
 theme:
   name: material
+  custom_dir: site_tools/overrides   # animated home page, graphics and styles
   palette:
     - scheme: default
-      primary: indigo
-      accent: teal
+      primary: custom
+      accent: custom
       toggle: {icon: material/weather-night, name: Switch to dark mode}
     - scheme: slate
-      primary: indigo
-      accent: teal
+      primary: custom
+      accent: custom
       toggle: {icon: material/weather-sunny, name: Switch to light mode}
   features:
     - navigation.tabs
@@ -31,6 +32,11 @@ theme:
 
 plugins:
   - search
+
+extra_css:
+  - assets/stylesheets/extra.css
+extra_javascript:
+  - assets/javascripts/extra.js
 
 markdown_extensions:
   - tables

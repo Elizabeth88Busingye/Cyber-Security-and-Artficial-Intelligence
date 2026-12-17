@@ -15,6 +15,7 @@ OUT = ROOT / "build" / "docs"
 REPO_URL = "https://github.com/Elizabeth88Busingye/Cyber-Security-and-Artficial-Intelligence/blob/main/"
 INCLUDE = ["README.md", "LICENSE-CONTENT.md", "SOURCES_POLICY.md", "ETHICS.md",
            "CONTRIBUTING.md", "curriculum", "labs", "resources"]
+HOME_FRONT_MATTER = "---\ntemplate: home.html\nhide:\n  - toc\n---\n\n"
 LINK_RE = re.compile(r"\]\(([^)#\s]+)(#[^)]*)?\)")
 
 
@@ -42,7 +43,11 @@ def main():
         for f in files:
             dest = OUT / f.relative_to(ROOT)
             dest.parent.mkdir(parents=True, exist_ok=True)
-            dest.write_text(rewrite_links(f.read_text(encoding="utf-8"), f), encoding="utf-8")
+            text = rewrite_links(f.read_text(encoding="utf-8"), f)
+            if f == ROOT / "README.md":
+                # The home page uses the animated hero template in site_tools/overrides/.
+                text = HOME_FRONT_MATTER + text
+            dest.write_text(text, encoding="utf-8")
     print(f"Prepared {sum(1 for _ in OUT.rglob('*.md'))} Markdown pages in {OUT.relative_to(ROOT)}")
 
 
