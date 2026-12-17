@@ -1,0 +1,24 @@
+{#- Adds link-preview (Open Graph / Twitter) tags so LinkedIn, X, Slack, WhatsApp etc.
+    show a title, description and the site's own preview image. -#}
+{% extends "base.html" %}
+
+{% block extrahead %}
+  {%- set title = config.site_name if page.is_homepage else (page.title ~ " · " ~ config.site_name) -%}
+  {%- set description = (page.meta.description if page.meta and page.meta.description else config.site_description) -%}
+  {%- set url = page.canonical_url or config.site_url -%}
+  {%- set image = config.site_url ~ "assets/images/social-card.png" -%}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ config.site_name }}">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:url" content="{{ url }}">
+  <meta property="og:image" content="{{ image }}">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="627">
+  <meta property="og:image:alt" content="Cyber Security & AI learning repository: a shield with a neural network inside it">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ title }}">
+  <meta name="twitter:description" content="{{ description }}">
+  <meta name="twitter:image" content="{{ image }}">
+{% endblock %}
